@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  ems:
+    build: .
+    image: ems:latest
+    ports:
+      - "8080:80"
+    volumes:
+      - ./EmployeeManagementDb.sqlite:/app/EmployeeManagementDb.sqlite
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
